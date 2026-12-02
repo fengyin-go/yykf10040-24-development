@@ -16,6 +16,8 @@ from app.services.change_order import ChangeOrderService
 from app.services.weather_log import WeatherLogService
 from app.services.material_out import MaterialOutService
 from app.services.milestone import MilestoneService
+from app.services.milestone_transfer import MilestoneTransferService
+from app.services.log_recheck import LogRecheckService
 from app.services.photo_log import PhotoLogService
 from app.services.subcontractor import SubcontractorService
 from app.services.tooling import ToolingService
@@ -38,6 +40,8 @@ SERVICES: dict[str, BaseModuleService] = {
     "weather_log": WeatherLogService(),
     "material_out": MaterialOutService(),
     "milestone": MilestoneService(),
+    "milestone_transfer": MilestoneTransferService(),
+    "log_recheck": LogRecheckService(),
     "photo_log": PhotoLogService(),
     "subcontractor": SubcontractorService(),
     "tooling": ToolingService(),

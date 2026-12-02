@@ -26,6 +26,15 @@ class Store:
                     for name, rows in SEED_ROWS.items()
                 ],
             )
+            # 旧库升级：版本更新新增的模块在已存在的数据库里补建空表。
+            existing = {name for (name,) in db.execute("SELECT name FROM modules")}
+            db.executemany(
+                "INSERT OR IGNORE INTO modules VALUES (?,?)",
+                [
+                    (name, json.dumps([], ensure_ascii=False))
+                    for name in SEED_ROWS if name not in existing
+                ],
+            )
 
     def connect(self):
         return sqlite3.connect(self.path, timeout=10)
